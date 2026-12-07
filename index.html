@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cassie's Custom Requests</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sweet, playful, clear, like her pink flower banner
+   IDEA: a cute order form card she'd hand a fan
+   PICTURE: the form itself, one calm column on a pink daisy field
+   COLOUR and TYPE: bubblegum pink field, white cards, plum ink, cherry accent; Fredoka + Nunito
+   LAYOUT: daisy header band, then stacked question cards, sticky-feel submit, thank-you screen */
+:root{color-scheme:light dark;--bg:light-dark(#f6a9c0,#3a1828);--card:light-dark(#fff,#24101a);--ink:light-dark(#3b1530,#fbe6ef);--soft:light-dark(#7d5470,#d6a9bf);--line:light-dark(#f2d3df,#4d2638);--acc:light-dark(#e2366f,#ff7aa6);--chip:light-dark(#fff0f5,#331522)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Fredoka,Nunito,sans-serif;font-weight:600;margin:0;line-height:1.1;text-wrap:balance}
+.wrap{max-width:640px;margin:0 auto;padding:0 14px 48px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;height:150px;overflow:hidden}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.head{background:var(--card);border-radius:22px;margin-top:-46px;position:relative;padding:22px 22px 18px;border-top:10px solid var(--acc);box-shadow:0 10px 30px #8a1d4a22}
+.head h1{font-size:clamp(28px,7vw,38px)}
+.head p{margin:10px 0 0;color:var(--soft)}
+.req{color:var(--acc);font-weight:700}
+.sample{font-size:13px;color:var(--soft);margin:10px 0 0}
+</style>
+<div class="hero" aria-hidden="true">
+  <svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <g id="d"><g fill="#fff">
+        <ellipse cx="0" cy="-16" rx="9" ry="15"/><ellipse cx="0" cy="16" rx="9" ry="15"/>
+        <ellipse cx="-16" cy="0" rx="15" ry="9"/><ellipse cx="16" cy="0" rx="15" ry="9"/>
+        <ellipse cx="-11" cy="-11" rx="9" ry="14" transform="rotate(-45 -11 -11)"/><ellipse cx="11" cy="11" rx="9" ry="14" transform="rotate(-45 11 11)"/>
+        <ellipse cx="11" cy="-11" rx="9" ry="14" transform="rotate(45 11 -11)"/><ellipse cx="-11" cy="11" rx="9" ry="14" transform="rotate(45 -11 11)"/></g>
+        <circle r="7" fill="#ffd76a"/><circle r="7" fill="none" stroke="#f4b93c" stroke-width="2"/></g>
+    </defs>
+    <use href="#d" x="40" y="40" opacity=".95"/>
+    <use href="#d" x="140" y="105" transform="translate(140 105) scale(.6) translate(-140 -105)" opacity=".8"/>
+    <use href="#d" x="250" y="35" transform="translate(250 35) scale(1.3) translate(-250 -35)"/>
+    <use href="#d" x="360" y="95" transform="translate(360 95) scale(.8) translate(-360 -95)" opacity=".9"/>
+    <use href="#d" x="200" y="-5" transform="translate(200 -5) scale(.5) translate(-200 5)" opacity=".7"/>
+    <use href="#d" x="-5" y="120" transform="translate(-5 120) scale(.9) translate(5 -120)" opacity=".85"/>
+  </svg>
+</div>
+
+<main class="wrap" id="app">
+  <section class="head">
+    <h1>Cassie's Custom Requests 💕</h1>
+    <p>Want a set made just for you? Fill this out and I'll reply on Patreon within 48 hours with a price. Payment goes through Patreon before I start shooting.</p>
+    <p class="req" style="margin-top:12px;font-size:14px">* Required</p>
+      </section>
+
+<style>
+.q{background:var(--card);border-radius:18px;padding:20px;margin-top:12px;border:2px solid transparent;transition:border-color .2s}
+.q.bad{border-color:var(--acc)}
+.q h2{font-size:19px;font-family:Nunito,sans-serif;font-weight:700}
+.q .hint{color:var(--soft);font-size:14px;margin:4px 0 0}
+.q .err{display:none;color:var(--acc);font-size:14px;font-weight:700;margin:10px 0 0}
+.q.bad .err{display:block}
+input[type=text],input[type=email],textarea{width:100%;margin-top:12px;font:inherit;font-size:16px;color:var(--ink);background:transparent;border:0;border-bottom:2px solid var(--line);padding:10px 2px;outline:none}
+input:focus,textarea:focus{border-bottom-color:var(--acc)}
+textarea{min-height:90px;resize:vertical}
+.opts{display:grid;gap:8px;margin-top:12px}
+.opt{display:flex;align-items:center;gap:12px;min-height:48px;padding:10px 14px;border-radius:14px;background:var(--chip);cursor:pointer;border:2px solid transparent;transition:border-color .15s,background .15s}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.box{flex:none;width:22px;height:22px;border:2px solid var(--soft);border-radius:7px;display:grid;place-items:center;transition:all .15s}
+.radio .box{border-radius:50%}
+.opt:has(input:checked){border-color:var(--acc)}
+.opt:has(input:checked) .box{background:var(--acc);border-color:var(--acc)}
+.opt:has(input:checked) .box::after{content:"";width:8px;height:8px;border-radius:50%;background:#fff}
+.chk .opt:has(input:checked) .box::after{width:10px;height:6px;border-radius:0;background:none;border:solid #fff;border-width:0 0 3px 3px;transform:rotate(-45deg) translate(1px,-1px)}
+.opt:has(input:focus-visible){outline:3px solid var(--acc);outline-offset:2px}
+.send{margin-top:18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+button:disabled{opacity:.6}
+button{font:600 17px Fredoka,Nunito,sans-serif;border:0;border-radius:999px;padding:14px 30px;min-height:48px;cursor:pointer;background:var(--acc);color:#fff;box-shadow:0 6px 18px #b0144a40}
+button.ghost{background:var(--card);color:var(--acc);box-shadow:none}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+</style>
+  <form id="f" novalidate></form>
+  <p id="fail" style="display:none;background:var(--card);border-radius:14px;padding:14px 18px;margin-top:12px;color:var(--acc);font-weight:700">Something went wrong sending your request. Please try again in a minute 💕</p>
+</main>
+
+<style>
+.done{display:none;background:var(--card);border-radius:22px;padding:28px 22px;margin-top:-46px;position:relative;border-top:10px solid var(--acc);text-align:center;animation:pop .45s ease}
+.done h1{font-size:clamp(28px,7vw,36px)}
+.done p{color:var(--soft)}
+.sum{text-align:left;background:var(--chip);border-radius:16px;padding:14px 16px;margin:18px 0;display:grid;gap:8px}
+.sum div{display:grid;grid-template-columns:7.5em 1fr;gap:10px;font-size:15px}
+.sum b{color:var(--soft);font-weight:600}
+.heart{font-size:54px;display:block;animation:beat 1.2s ease infinite}
+@keyframes pop{from{transform:scale(.94);opacity:0}}
+@keyframes beat{50%{transform:scale(1.12)}}
+</style>
+<section class="wrap" id="doneWrap"><div class="done" id="done"></div></section>
+
+<script>
+{
+const Q=[
+ {id:'user',t:'Patreon username',type:'text',req:1,ph:'@yourname'},
+ {id:'email',t:'Email',type:'email',req:1,ph:'you@email.com'},
+ {id:'what',t:'What do you want?',type:'check',req:1,hint:'Pick as many as you like',o:['Feet pics','Feet video','Lingerie set','Bikini set','Outfit / try-on','Other']},
+ {id:'size',t:'How much content?',type:'radio',req:1,o:['5 pics','10 pics','15+ pics','1 min video','3 min video','5+ min video']},
+ {id:'idea',t:'Describe your idea',type:'area',req:1,hint:'Outfit, colors, poses, setting, anything specific',ph:'Tell me what you have in mind…'},
+ {id:'name',t:'Want your name or username in it?',type:'radio',o:['Yes','No']},
+ {id:'budget',t:'Budget',type:'radio',req:1,o:['$30 to $50','$50 to $100','$100 to $200','$200+']},
+ {id:'when',t:'When do you need it?',type:'radio',req:1,o:['No rush (1 to 2 weeks)','Within a week (rush fee applies)']},
+ {id:'more',t:'Anything else?',type:'area',ph:'Optional'},
+ {id:'ok',t:'Please confirm',type:'check',req:1,all:1,hint:'Tick all four to send',o:["I'm 18 or older",'Cassie can turn down any request','Customs are for my personal use only, no sharing or reselling',"I'll pay through Patreon before the set is made"]}
+];
+const ENDPOINT='https://formsubmit.co/ajax/mohammadsabbagh244@gmail.com';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const f=document.getElementById('f');
+f.innerHTML=Q.map(q=>{
+  const star=q.req?' <span class="req">*</span>':'';
+  let body='';
+  if(q.type==='text'||q.type==='email')body=`<input type="${q.type==='email'?'email':'text'}" id="i-${q.id}" name="${q.id}" placeholder="${esc(q.ph)}" autocomplete="off">`;
+  else if(q.type==='area')body=`<textarea id="i-${q.id}" name="${q.id}" placeholder="${esc(q.ph)}"></textarea>`;
+  else{const k=q.type==='check'?'checkbox':'radio';
+    body=`<div class="opts ${q.type==='check'?'chk':'radio'}">${q.o.map((o,i)=>`<label class="opt"><input type="${k}" name="${q.id}" value="${esc(o)}" id="i-${q.id}-${i}"><span class="box"></span><span>${esc(o)}</span></label>`).join('')}</div>`;}
+  const err=q.all?'Please tick all four boxes':'This question is required';
+  return `<div class="q" id="q-${q.id}"><h2>${esc(q.t)}${star}</h2>${q.hint?`<p class="hint">${esc(q.hint)}</p>`:''}${body}<p class="err">${err}</p></div>`;
+}).join('')+`<input type="text" name="_honey" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true"><div class="send"><button type="submit">Send request</button><button type="button" class="ghost" id="clr">Clear form</button></div>`;
+
+const val=q=>{
+  if(q.type==='check'||q.type==='radio')return [...f.querySelectorAll(`[name="${q.id}"]:checked`)].map(x=>x.value);
+  return f.elements[q.id].value.trim();
+};
+const check=q=>{
+  const v=val(q);let ok=true;
+  if(q.req){ok=Array.isArray(v)?v.length>0:v.length>0;}
+  if(q.all)ok=v.length===q.o.length;
+  if(q.type==='email'&&v&&!/^\S+@\S+\.\S+$/.test(v))ok=false;
+  document.getElementById('q-'+q.id).classList.toggle('bad',!ok);
+  return ok;
+};
+f.addEventListener('change',e=>{const q=Q.find(q=>q.id===e.target.name);if(q&&document.getElementById('q-'+q.id).classList.contains('bad'))check(q);});
+f.addEventListener('input',e=>{const q=Q.find(q=>q.id===e.target.name);if(q&&document.getElementById('q-'+q.id).classList.contains('bad'))check(q);});
+document.getElementById('clr').addEventListener('click',()=>{f.reset();f.querySelectorAll('.bad').forEach(x=>x.classList.remove('bad'));window.scrollTo({top:0,behavior:'smooth'});});
+
+f.addEventListener('submit',e=>{
+  e.preventDefault();
+  const bad=Q.filter(q=>!check(q));
+  if(bad.length){document.getElementById('q-'+bad[0].id).scrollIntoView({behavior:'smooth',block:'center'});return;}
+  const btn=f.querySelector('button[type=submit]');btn.disabled=true;btn.textContent='Sending…';
+  document.getElementById('fail').style.display='none';
+  const data={_subject:'New custom request from '+val(Q[0]),_template:'table',_captcha:'false',_honey:f.elements._honey.value};
+  Q.forEach(q=>{const v=val(q);data[q.t]=Array.isArray(v)?v.join(', '):v;});
+  fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)})
+  .then(r=>{if(!r.ok)throw 0;return r.json();})
+  .then(()=>done())
+  .catch(()=>{document.getElementById('fail').style.display='block';})
+  .finally(()=>{btn.disabled=false;btn.textContent='Send request';});
+});
+function done(){
+  const row=(k,v)=>`<div><b>${esc(k)}</b><span>${esc(v)}</span></div>`;
+  const d=document.getElementById('done');
+  d.innerHTML=`<span class="heart">💖</span><h1>Request sent!</h1><p>Thank you! I'll message you on Patreon within 48 hours with a price.</p>
+  <div class="sum">${row('Username',val(Q[0]))}${row('Wants',val(Q[2]).join(', '))}${row('Amount',val(Q[3])[0])}${row('Budget',val(Q[6])[0])}${row('Timing',val(Q[7])[0])}</div>
+  <button type="button" id="again">Send another request</button>`;
+  document.getElementById('app').style.display='none';
+  d.style.display='block';
+  window.scrollTo({top:0,behavior:'smooth'});
+  document.getElementById('again').addEventListener('click',()=>{f.reset();d.style.display='none';document.getElementById('app').style.display='';window.scrollTo({top:0});});
+}
+}
+</script>
+</body>
+</html>
