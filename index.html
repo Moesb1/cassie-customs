@@ -115,7 +115,7 @@ const Q=[
  {id:'more',t:'Anything else?',type:'area',ph:'Optional'},
  {id:'ok',t:'Please confirm',type:'check',req:1,all:1,hint:'Tick all four to send',o:["I'm 18 or older",'Cassie can turn down any request','Customs are for my personal use only, no sharing or reselling',"I'll pay through Patreon before the set is made"]}
 ];
-const ENDPOINT='https://formsubmit.co/ajax/mohammadsabbagh244@gmail.com';
+const ENDPOINT='https://docs.google.com/forms/d/e/1FAIpQLSc7EZm7cw-HV7N-69Zvg6vstGhnUjOqqAiBFb72U19ikQO1Cg/formResponse';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const f=document.getElementById('f');
 f.innerHTML=Q.map(q=>{
@@ -151,10 +151,12 @@ f.addEventListener('submit',e=>{
   if(bad.length){document.getElementById('q-'+bad[0].id).scrollIntoView({behavior:'smooth',block:'center'});return;}
   const btn=f.querySelector('button[type=submit]');btn.disabled=true;btn.textContent='Sending…';
   document.getElementById('fail').style.display='none';
-  const data={_subject:'New custom request from '+val(Q[0]),_template:'table',_captcha:'false',_honey:f.elements._honey.value};
-  Q.forEach(q=>{const v=val(q);data[q.t]=Array.isArray(v)?v.join(', '):v;});
-  fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)})
-  .then(r=>{if(!r.ok)throw 0;return r.json();})
+  if(f.elements._honey.value){done();return;}
+  const details=Q.filter(q=>q.id!=='user'&&q.id!=='email').map(q=>{const v=val(q);return q.t+': '+(Array.isArray(v)?v.join(', '):v||'-');}).join('\n');
+  const body=new URLSearchParams({'entry.1305619183':val(Q[0]),'entry.831659311':val(Q[1]),'entry.1698376323':details});
+  const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),20000);
+  fetch(ENDPOINT,{method:'POST',mode:'no-cors',body,signal:ctl.signal})
+  .then(()=>clearTimeout(tm))
   .then(()=>done())
   .catch(()=>{document.getElementById('fail').style.display='block';})
   .finally(()=>{btn.disabled=false;btn.textContent='Send request';});
